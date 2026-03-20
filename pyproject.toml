@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modiface-perception-pipeline"
+version = "0.1.0"
+description = "Preprocessing, aggregation, and analysis tools for ModiFace perception annotations."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "Pillow>=10.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.13",
+  "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+training = [
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "transformers>=4.40",
+]
+
+[project.scripts]
+preprocess-annotations = "scripts.preprocess_annotations:main"
+visualize-perception-data = "scripts.visualize_data:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
